@@ -1,4 +1,10 @@
 #!/usr/bin/env fish
+
+if not type -q apt
+    echo "This script requires apt package manager. Please install it first."
+    exit
+end
+
 set -gx PAGER cat
 clear
 echo "Updating package list..."
@@ -181,12 +187,19 @@ while true
                     echo "Upgradable packages"
                     sudo apt list --upgradable
                     read -P "Press Enter to continue..."
+
             end
         case 5
             clear
             sudo apt clean
             echo "APT Cache cleaned"
             read -P "Press enter to continue..."
+        # case 6
+        # clear
+        # echo "Installed packages:"
+        # dpkg-query -W -f='${binary:Package}\n'
+        # echo ""
+        # read -P "Press Enter to continue..."
         case q
             clear
             echo "Exiting..."
